@@ -45,8 +45,6 @@ export default function ProfilePage() {
     const loadAppointments = async () => {
       if (!activeTab) return;
 
-      
-
       try {
       const profile = await fetchPatientProfile(activeTab);
       setSelectedPatientDetails(profile);

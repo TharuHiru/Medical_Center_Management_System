@@ -1,11 +1,15 @@
 const db = require("../config/firebase"); // Firestore database
 const pool = require('../config/db'); // MySQL connection pool
 
+// status
+const STATUS_PENDING = "pending";
+const STATUS_IN_PROGRSS = "in progress";
+
 // Add new appointment for a patient (Firestore & MySQL Atomic Transaction - add to Firestore and MySQL)
 async function addAppointment(patientID, appointmentDate) {
   const newAppointment = {
     appointmentDate,
-    status: "pending", // Default status
+    status: STATUS_PENDING, // Default status
     createdAt: new Date(),
   };
   await db.collection("appointments").doc(patientID).set(newAppointment);
@@ -14,7 +18,7 @@ async function addAppointment(patientID, appointmentDate) {
 // Check if appointment exists in Firestore
 async function checkAppointmentExists(patientID) {
   const existingAppointment = await db.collection("appointments").doc(patientID).get();
-  return existingAppointment.exists && existingAppointment.data().status === "pending";
+  return existingAppointment.exists && existingAppointment.data().status === STATUS_PENDING;
 }
 
 // Get all appointments from Firestore
@@ -45,7 +49,7 @@ async function admitPatient(patientID, appointmentDate) {
       if (!doc.exists) {
         throw new Error(`Appointment not found for ID: ${appointmentDate}_${patientID}`);
       }
-      transaction.update(appointmentRef, { status: "in progress", appointment_ID: appointmentID });
+      transaction.update(appointmentRef, { status: STATUS_IN_PROGRSS , appointment_ID: appointmentID });
 
       const sql = `INSERT INTO appointment (appoint_ID, patient_ID, date, time) VALUES (?, ?, ?, ?)`;
       const [result] = await connection.execute(sql, [appointmentID, patientID, sqlDate, sqlTime]);

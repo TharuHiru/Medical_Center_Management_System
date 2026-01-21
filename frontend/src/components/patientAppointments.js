@@ -12,6 +12,7 @@ export default function PatientAppointments({ patient }) {
   const [searchDate, setSearchDate] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  // Load appointments when the component mounts or when the patient changes
   useEffect(() => {
     const loadAppointments = async () => {
       setIsLoading(true);
@@ -25,6 +26,7 @@ export default function PatientAppointments({ patient }) {
           setAppointments(sortedData);
           setFilteredAppointments(sortedData);
           
+          //set all tabs collapsed in the UI in the beginning
           const initialCollapsedState = {};
           sortedData.forEach((_, index) => {
             initialCollapsedState[index] = true;
@@ -43,6 +45,7 @@ export default function PatientAppointments({ patient }) {
     }
   }, [patient]);
 
+  // Filter appointments based on the selected date
   useEffect(() => {
     if (searchDate) {
       const filtered = appointments.filter(appt => {
@@ -60,6 +63,7 @@ export default function PatientAppointments({ patient }) {
     }
   }, [searchDate, appointments]);
 
+  // Toggle collapse state for appointment details
   const toggleCollapse = (index) => {
     setCollapsedAppointments((prevState) => ({
       ...prevState,
@@ -67,6 +71,7 @@ export default function PatientAppointments({ patient }) {
     }));
   };
 
+  // Format date for display
   const formatDate = (dateString) => {
     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
     return new Date(dateString).toLocaleDateString(undefined, options);
@@ -82,10 +87,11 @@ export default function PatientAppointments({ patient }) {
                 <div className="d-flex justify-content-between align-items-center mb-3">
                   <h3 className="appointments-title">
                     <FaCalendarCheck className="title-icon" />
-                    Appointments for {patient.firstName} {patient.lastName}
+                    Appointments {patient.firstName} {patient.lastName}
                   </h3>
                 </div>
                 
+                {/*Search date container*/}
                 <div className="search-container mb-4">
                   <Form.Group controlId="searchDate">
                     <div className="input-group">
@@ -99,6 +105,7 @@ export default function PatientAppointments({ patient }) {
                         onChange={(e) => setSearchDate(e.target.value)}
                         className="search-input"
                       />
+                      {/* Clear button to reset search date */}
                       {searchDate && (
                         <button 
                           className="btn btn-outline-secondary clear-button" 
@@ -121,6 +128,8 @@ export default function PatientAppointments({ patient }) {
                   <div className="appointment-list">
                     {filteredAppointments.map((appt, index) => {
                       const formattedDate = formatDate(appt.date);
+                      
+                      //appointment tabs
                       return (
                         <div key={index} className="appointment-item">
                           <button

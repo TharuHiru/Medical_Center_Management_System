@@ -198,7 +198,7 @@ export default function AppointmentQueue() {
   return (
     <ProtectedRoute>
     <div className="dashboard-container">
-      <PatientSidebar onLogout={logout} />
+      <PatientSidebar />
       <div className="content-area container mt-4 ">
         <div className="container py-4">
           <div className="card shadow-sm">

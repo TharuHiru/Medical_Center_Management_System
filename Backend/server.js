@@ -8,12 +8,13 @@ const cors = require('cors');
 
 // Initialize Express app
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.EXP_PORT;
+const frontend = process.env.FRONTEND_DOMAIN;
 
 // Middleware setup
 app.use(bodyParser.json());
 app.use(cors({
-    origin: 'http://localhost:3000', // Allow frontend domain
+    origin: frontend, // Allowed frontend domain
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true
@@ -30,10 +31,10 @@ firestore
   .limit(1)
   .get()
   .then(() => {
-    console.log("🔥 Firestore connected successfully!");
+    console.log("Firestore connected successfully!");
   })
   .catch((error) => {
-    console.error("❌ Firestore connection failed:", error);
+    console.error("Firestore connection failed:", error);
   });
 
 // ✅ Import Routes
@@ -50,7 +51,7 @@ const dashboardRoutes = require("./routes/dashboardRoutes");
 const reportsRoutes = require ("./routes/reportRoute");
 const emailRoutes = require ("./routes/emailRoutes");
 
-// ✅ Use Routes
+// Use Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/patients', patientRoutes);
 app.use('/api/inventory', inventoryRoutes);
@@ -64,7 +65,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/reports", reportsRoutes);
 app.use ("/api/emails" , emailRoutes);
 
-// ✅ Start Server
+// Start Server
 app.listen(port, () => {
-    console.log(`🚀 Server is running on http://localhost:${port}`);
+    console.log(`Server is running on ${frontend}`);
 });
